@@ -54,8 +54,9 @@ async function openPdf(buf,name,store){empty('Carregando…','Abrindo a partitur
 async function ensurePdf(){if(pdf||pdfTried)return;pdfTried=true;
  empty('Hinário 5','Procurando o PDF…',true);
  try{const s=await kv('r','pdf');if(s&&s.buf){if(await openPdf(s.buf,s.name,false)){showPage(pageNo);return}}}catch(e){}
- try{const r=await fetch('hinario5.pdf');if(r.ok){const b=await r.arrayBuffer();if(await openPdf(b,'hinario5.pdf',true)){showPage(pageNo);return}}}catch(e){}
- if(!pdf)empty('Hinário 5','Escolha o PDF do Hinário 5 uma vez. Ele fica guardado no aplicativo. Se preferir, coloque o arquivo hinario5.pdf junto do index.html.',true)}
+ for(const u of ['hinario5.pdf','hinario-5.pdf','Hinario5.pdf','hinario.pdf']){
+  try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const b=await r.arrayBuffer();if(await openPdf(b,u,true)){showPage(pageNo);return}}}catch(e){} }
+ if(!pdf)empty('Hinário 5','Nenhum PDF encontrado. Coloque o arquivo hinario5.pdf na mesma pasta do index.html (na raiz do repositório) e recarregue a página. Também dá para escolher o PDF aqui.',true)}
 $('#pdfIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;pdfTried=true;openScore(true);const b=await f.arrayBuffer();pdf=null;if(await openPdf(b,f.name,true)){showPage(1);toast('PDF carregado: '+total+' páginas.');updHinTab()}e.target.value=''};
 function clampZ(z){return Math.max(.5,Math.min(5,z))}
 async function renderPage(){if(!pdf)return;const my=++rid;
