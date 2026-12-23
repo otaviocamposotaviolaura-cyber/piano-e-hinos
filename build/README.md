@@ -1,11 +1,9 @@
-# Piano & Hinos
+# Piano & Hinos — montagem do arquivo único
 
-Arquivo unico, sem dependencias externas.
-
-O arquivo publicado e montado a partir das partes em `build/`:
+O `piano-e-hinos.html` da raiz é montado a partir das partes em `build/`, nesta ordem:
 
 ```
-cat build/p*.txt > piano-e-hinos.html
+cat build/p1.txt build/p2.txt ... build/p11.txt > piano-e-hinos.html
 ```
 
-As partes estao numeradas em ordem (p1, p2, ... p12) e devem ser usadas nessa ordem.
+Cada parte é um pedaço contíguo do arquivo final; a numeração é a ordem. O arquivo montado tem 1.917.927 caracteres.
